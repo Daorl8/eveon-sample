@@ -42,7 +42,7 @@
 @font-face{ font-family:"EV Display"; font-style:normal; font-weight:400; font-display:swap; src:url("ev-gilda-v01.woff2") format("woff2"); }
 @font-face{ font-family:"EV Sans"; font-style:normal; font-weight:300 700; font-display:swap; src:url("ev-pretendard-v02.woff2") format("woff2"); }
 
-/* 이브온에스테틱 · "Skin Journal" (v0.1) — 로고(검정 디도네 워드마크 + 궤도 선)에서 출발 · 중성 종이 + 검정 잉크 + 관리 타월 코코아 한 점 · 사진 대신 글로 채운 정보 페이지(지금 홈페이지 보강) · 모서리 2px */
+/* 이브온에스테틱 · "Skin Journal" (v0.1) — 로고(검정 디도네 워드마크 + 궤도 선)에서 출발 · 중성 종이 + 검정 잉크 + 관리 타월 코코아 한 점 · 매장 · 원장 · 전후 사진 + 글로 채운 정보 페이지(지금 홈페이지 보강) · 모서리 2px */
 :root{
   --paper:#F4F4F2;   /* 바탕(거의 중성) */
   --white:#FFFFFF;
@@ -234,6 +234,7 @@ section[id]{ scroll-margin-top:112px; }
   .facts ul{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
   .facts li{ border-top:0; }
   .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .grid li:last-child:nth-child(odd){ grid-column:1 / -1; }
   .steps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .note2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
@@ -242,6 +243,8 @@ section[id]{ scroll-margin-top:112px; }
   .about{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(40px,5vw,72px); align-items:start; }
   .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .gallery{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .grid li:last-child:nth-child(3n+2){ grid-column:span 2; }
+  .grid li:last-child:nth-child(3n+1){ grid-column:1 / -1; }
   .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .book{ grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(32px,4vw,56px); align-items:start; }
   .visit{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
@@ -573,13 +576,15 @@ section[id]{ scroll-margin-top:112px; }
   /* 전후 사진 띠 · 3초마다 한 장씩 · 끝까지 가면 처음으로 · 손이 닿으면(호버 · 초점 · 터치 · 직접 스크롤) 잠시 멈춤 */
   var strip=document.querySelector('.strip');
   if(strip){
-    var hold=0, busy=false;
+    var hold=0;
     var pause=function(ms){ hold=Date.now()+(ms||6000); };
-    strip.addEventListener('pointerenter',function(){ pause(864e5); });
-    strip.addEventListener('pointerleave',function(){ pause(2500); });
+    strip.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') pause(864e5); });
+    strip.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') pause(2500); });
     strip.addEventListener('focusin',function(){ pause(864e5); });
     strip.addEventListener('focusout',function(){ pause(2500); });
-    strip.addEventListener('touchstart',function(){ pause(); },{passive:true});
+    strip.addEventListener('touchstart',function(){ pause(864e5); },{passive:true});
+    strip.addEventListener('touchend',function(){ pause(6000); },{passive:true});
+    strip.addEventListener('touchcancel',function(){ pause(6000); },{passive:true});
     strip.addEventListener('wheel',function(){ pause(); },{passive:true});
     setInterval(function(){
       if(Date.now()<hold || document.visibilityState==='hidden') return;
