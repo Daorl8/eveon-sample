@@ -97,6 +97,7 @@ section[id]{ scroll-margin-top:112px; }
 .hero{ position:relative; overflow:hidden; text-align:center; }
 .hero .wrap{ position:relative; padding-top:clamp(64px,10vw,128px); padding-bottom:clamp(56px,8vw,96px); }
 .orbit{ position:absolute; left:50%; top:clamp(20px,4vw,56px); width:min(760px,118vw); height:auto; transform:translateX(-50%); pointer-events:none; }
+.hero .label, .hero .kname, .hero .slogan{ display:table; margin-left:auto; margin-right:auto; padding:0 .7em; background:var(--paper); }
 .orbit ellipse{ fill:none; stroke:var(--ink); stroke-width:1; vector-effect:non-scaling-stroke; opacity:.28; }
 .hero .label{ position:relative; }
 .hero h1{ position:relative; margin-top:22px; font-family:var(--display); font-weight:400; font-size:clamp(2rem,8.4vw,6.4rem); line-height:1; letter-spacing:.06em; white-space:nowrap; }
@@ -248,7 +249,9 @@ section[id]{ scroll-margin-top:112px; }
   .site-foot{ padding-bottom:56px; }
 }
 @media (max-width:599.98px){ .creds li{ flex:0 0 calc(50% - 5px); min-width:0; font-size:.88rem; padding:10px 8px; } .creds li::before{ display:none; } }
-@media (max-width:399.98px){ .creds li{ word-break:normal; } }
+@media (max-width:399.98px){ .creds li{ flex-basis:100%; } }
+@media (max-width:599.98px){ .hero .label{ font-size:.68rem; letter-spacing:.14em; white-space:nowrap; } }
+@media (max-width:359.98px){ .hero .label{ letter-spacing:.08em; padding:0 .4em; } }
 @media (max-width:899.98px){ .nav a:not(.btn){ display:none; } }
 @media (max-width:399.98px){ .site-head .logo small{ display:none; } .nav .btn{ padding:.35em .8em; } .snav{ gap:14px; } }
 </style>
@@ -385,8 +388,8 @@ section[id]{ scroll-margin-top:112px; }
         <li><span class="t">하이푸 + 파워윤곽관리</span><span class="d">(리프팅 / 탄력 관리)</span></li>
         <li><span class="t">광채 톤업 BB 앰플케어</span><span class="d">(미백 / 모공 / 피부결 관리)</span></li>
         <li><span class="t">홍조고민, 갱년기로 인한 <span class="nw">홍조관리 , 수분관리</span></span></li>
-        <li><span class="t">탄력•노화•웨딩케어까지 접수</span></li>
       </ul>
+      <p class="pnote reveal">탄력•노화•웨딩케어까지 접수</p>
 
       <h3 class="sub-h reveal">Body <small>바디 피부결 케어</small></h3>
       <ul class="rows reveal">
@@ -508,7 +511,7 @@ section[id]{ scroll-margin-top:112px; }
           <dl class="info">
             <div class="row"><dt>Address</dt><dd>충북 청주시 흥덕구 서현중로 16 <span class="nw">1층 101호</span></dd></div>
             <div class="row"><dt>Walk</dt><dd>아이파크1단지 앞 서현초등학교 정문과 서현중학교 정문에서 마주보고 있는 길가쪽에서 서현중학교 방면으로 50m 내려오시면 이브온 에스테틱 간판이 <span class="nw">바로 보입니다</span></dd></div>
-            <div class="row"><dt>Bus</dt><dd>버스 타고 오실경우 정류장 (서현초등하교 , 가경아이파크아파트) 정류에서 하차 후 <span class="nw">도보 5분</span></dd></div>
+            <div class="row"><dt>Bus</dt><dd>버스 타고 오실경우 <span class="nw">정류장 (서현초등하교 ,</span> 가경아이파크아파트) 정류에서 하차 후 <span class="nw">도보 5분</span></dd></div>
             <div class="row"><dt>Parking</dt><dd>주차장은 상가 바로 오른쪽 이브온에스테틱 고객 전용 <span class="nw">주차장이 있습니다</span><small>( 안전제일이 세워져 있을 경우 전화 주시면 치워드리겠습니다)</small></dd></div>
             <div class="row"><dt>Hours</dt><dd><span class="hours"><span>월–금</span><span class="nw">10:00 - 20:00</span><span>토</span><span class="nw">10:00 - 16:00</span><span>일</span><span>정기휴무 <span class="nw">(매주 일요일)</span></span></span></dd></div>
             <div class="row"><dt>Call</dt><dd><a href="tel:01064668752">010-6466-8752</a></dd></div>
