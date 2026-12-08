@@ -130,16 +130,16 @@ section[id]{ scroll-margin-top:112px; }
 .about .tx p:not([class]){ margin-top:18px; color:var(--body); }
 .career{ padding:clamp(24px,3.4vw,34px); border:1px solid var(--line); border-radius:var(--r); background:var(--white); }
 .career h3{ font-weight:600; }
+.creds{ margin-top:clamp(40px,5vw,56px); display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.creds li{ flex:0 0 236px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:66px; line-height:1.5; padding:10px 14px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); color:var(--body); font-size:.93rem; text-align:center; }
+.creds li::before{ content:""; flex:none; width:6px; height:6px; background:var(--cocoa); }
 .career h3 small{ display:block; font-size:.88rem; font-weight:500; color:var(--soft); }
-.career ul{ margin-top:14px; border-top:1px solid var(--ink); }
-.career li{ position:relative; padding:11px 0 11px 22px; border-bottom:1px solid var(--line); color:var(--body); }
-.career li::before{ content:""; position:absolute; left:0; top:calc(11px + .75em); width:7px; height:7px; background:var(--cocoa); }
 
 .dir img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; border-radius:var(--r); margin-bottom:20px; }
 .career h3 .en{ display:block; margin-bottom:4px; font-family:var(--display); font-weight:400; font-size:1.35rem; letter-spacing:.1em; }
 .hero .sub2{ position:relative; margin-top:8px; color:var(--soft); }
 .say2{ font-size:clamp(1.2rem,2.6vw,1.45rem); font-weight:600; letter-spacing:-.02em; }
-.strip{ --sp:max(var(--gut), calc((100% - 1120px) / 2 + var(--gut))); overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:var(--sp); scrollbar-width:thin; padding:0 var(--sp) 8px; }
+.strip{ position:relative; --sp:max(var(--gut), calc((100% - 1120px) / 2 + var(--gut))); overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:var(--sp); scrollbar-width:thin; padding:0 var(--sp) 8px; }
 .strip ul{ display:flex; gap:12px; width:max-content; }
 .strip li{ flex:none; scroll-snap-align:start; }
 .strip img{ height:clamp(260px,34vw,380px); width:auto; border-radius:var(--r); }
@@ -247,6 +247,8 @@ section[id]{ scroll-margin-top:112px; }
   .quick{ display:none; }
   .site-foot{ padding-bottom:56px; }
 }
+@media (max-width:599.98px){ .creds li{ flex:0 0 calc(50% - 5px); min-width:0; font-size:.88rem; padding:10px 8px; } .creds li::before{ display:none; } }
+@media (max-width:399.98px){ .creds li{ word-break:normal; } }
 @media (max-width:899.98px){ .nav a:not(.btn){ display:none; } }
 @media (max-width:399.98px){ .site-head .logo small{ display:none; } .nav .btn{ padding:.35em .8em; } .snav{ gap:14px; } }
 </style>
@@ -316,23 +318,23 @@ section[id]{ scroll-margin-top:112px; }
         <div class="career reveal">
           <figure class="dir"><img loading="lazy" src="ev-director.webp" alt="이브온 에스테틱 대표원장 이현아" width="800" height="953" /></figure>
           <h3><span class="en">AESTHETIC DIRECTOR</span>이브온 에스테틱 대표원장<small>대표 이현아</small></h3>
-          <ul>
+        </div>
+      </div>
+      <ul class="creds reveal" aria-label="대표원장 주요 이력">
             <li>의료미용 전문학사</li>
-            <li>피부과 · 피부관리실 <span class="nw">실무 경력 보유</span></li>
+            <li>피부과 · 피부관리실 실무 경력 보유</li>
             <li>문제성 피부 관리 전문</li>
             <li>여드름 저통증 압출 전문 관리</li>
             <li>피부 맞춤형 스킨케어 컨설팅</li>
             <li>안티에이징 · 리프팅 관리 전문</li>
             <li>웨딩 피부 관리 전문</li>
-            <li>맞춤형 화장품 상담 전문가 <span class="nw">2급 자격증</span></li>
+            <li>맞춤형 화장품 상담 전문가 2급 자격증</li>
             <li>병원코디네이터 1급 자격증</li>
             <li>림프메뉴얼테크닉 동상</li>
             <li>뷰티방과후지도전문가</li>
             <li>뷰티이어테라피상담사 자격증</li>
             <li>맞춤형 화장품 상담사 동상</li>
-          </ul>
-        </div>
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -357,7 +359,7 @@ section[id]{ scroll-margin-top:112px; }
         <li><img loading="lazy" src="ev-ba08.webp" alt="등 필링 1회 전후" width="1140" height="760" /></li>
       </ul>
     </div>
-    <p class="wrap hint reveal">옆으로 넘겨 보세요 →</p>
+    <p class="wrap hint reveal">옆으로 넘겨 보세요 → · 자동으로 넘어가요</p>
   </section>
 
   <section class="sec" id="program" aria-labelledby="prog-h">
@@ -564,6 +566,28 @@ section[id]{ scroll-margin-top:112px; }
   }, 1600);
   var tk=false;
   window.addEventListener('scroll',function(){ if(tk) return; tk=true; requestAnimationFrame(function(){ tk=false; items.forEach(function(el){ if(!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight){ show(el); } }); }); },{passive:true});
+
+  /* 전후 사진 띠 · 3초마다 한 장씩 · 끝까지 가면 처음으로 · 손이 닿으면(호버 · 초점 · 터치 · 직접 스크롤) 잠시 멈춤 */
+  var strip=document.querySelector('.strip');
+  if(strip){
+    var hold=0, busy=false;
+    var pause=function(ms){ hold=Date.now()+(ms||6000); };
+    strip.addEventListener('pointerenter',function(){ pause(864e5); });
+    strip.addEventListener('pointerleave',function(){ pause(2500); });
+    strip.addEventListener('focusin',function(){ pause(864e5); });
+    strip.addEventListener('focusout',function(){ pause(2500); });
+    strip.addEventListener('touchstart',function(){ pause(); },{passive:true});
+    strip.addEventListener('wheel',function(){ pause(); },{passive:true});
+    setInterval(function(){
+      if(Date.now()<hold || document.visibilityState==='hidden') return;
+      var r=strip.getBoundingClientRect(); if(r.bottom<0 || r.top>window.innerHeight) return;
+      var max=strip.scrollWidth-strip.clientWidth; if(max<4) return;
+      var x=strip.scrollLeft, pad=parseFloat(getComputedStyle(strip).paddingLeft)||0, next=null;
+      [].slice.call(strip.querySelectorAll('li')).some(function(li){ var t=li.offsetLeft-pad; if(t>x+4){ next=t; return true; } return false; });
+      var to=(x>=max-4 || next===null) ? 0 : Math.min(next,max);
+      strip.scrollTo({left:to, behavior:'smooth'});
+    }, 3000);
+  }
 
   /* 앵커 이동(R-25) · 헤더 높이만큼 띄우고 도착 후 포커스 */
   document.addEventListener('click',function(e){
