@@ -36,11 +36,11 @@
   "sameAs": ["https://www.instagram.com/eveon_aesthetic", "https://blog.naver.com/eveon_aesthetic", "https://pf.kakao.com/_KcKzX"]
 }
 </script>
-<link rel="preload" as="font" type="font/woff2" href="ev-pretendard-v01.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="ev-pretendard-v02.woff2" crossorigin />
 <script>document.documentElement.className+=' js';</script>
 <style>
 @font-face{ font-family:"EV Display"; font-style:normal; font-weight:400; font-display:swap; src:url("ev-gilda-v01.woff2") format("woff2"); }
-@font-face{ font-family:"EV Sans"; font-style:normal; font-weight:300 700; font-display:swap; src:url("ev-pretendard-v01.woff2") format("woff2"); }
+@font-face{ font-family:"EV Sans"; font-style:normal; font-weight:300 700; font-display:swap; src:url("ev-pretendard-v02.woff2") format("woff2"); }
 
 /* 이브온에스테틱 · "Skin Journal" (v0.1) — 로고(검정 디도네 워드마크 + 궤도 선)에서 출발 · 중성 종이 + 검정 잉크 + 관리 타월 코코아 한 점 · 사진 대신 글로 채운 정보 페이지(지금 홈페이지 보강) · 모서리 2px */
 :root{
@@ -60,6 +60,7 @@
 html{ -webkit-text-size-adjust:100%; color-scheme:light; background:var(--paper); }
 body{ margin:0; color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.85; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; background:var(--paper); overflow-x:hidden; }
 img{ display:block; max-width:100%; height:auto; }
+figure{ margin:0; }
 a{ color:inherit; text-decoration:none; }
 p{ margin:0; }
 h1,h2,h3,h4{ margin:0; font-weight:inherit; }
@@ -134,6 +135,21 @@ section[id]{ scroll-margin-top:112px; }
 .career li{ position:relative; padding:11px 0 11px 22px; border-bottom:1px solid var(--line); color:var(--body); }
 .career li::before{ content:""; position:absolute; left:0; top:calc(11px + .75em); width:7px; height:7px; background:var(--cocoa); }
 
+.dir img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; border-radius:var(--r); margin-bottom:20px; }
+.career h3 .en{ display:block; margin-bottom:4px; font-family:var(--display); font-weight:400; font-size:1.35rem; letter-spacing:.1em; }
+.hero .sub2{ position:relative; margin-top:8px; color:var(--soft); }
+.say2{ font-size:clamp(1.2rem,2.6vw,1.45rem); font-weight:600; letter-spacing:-.02em; }
+.strip{ --sp:max(var(--gut), calc((100% - 1120px) / 2 + var(--gut))); overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:var(--sp); scrollbar-width:thin; padding:0 var(--sp) 8px; }
+.strip ul{ display:flex; gap:12px; width:max-content; }
+.strip li{ flex:none; scroll-snap-align:start; }
+.strip img{ height:clamp(260px,34vw,380px); width:auto; border-radius:var(--r); }
+.strip:focus-visible{ outline-offset:-2px; }
+.hint{ margin-top:14px; font-size:.9rem; color:var(--soft); }
+.gallery{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.gallery img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--r); }
+.front img{ width:100%; aspect-ratio:4/3; object-fit:cover; object-position:50% 70%; border-radius:var(--r); margin-bottom:24px; }
+.room .dm{ margin-top:10px; color:var(--body); }
+
 /* 02 Programs */
 .grid{ display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); }
 .grid li{ display:grid; gap:6px; align-content:start; padding:24px 22px; background:var(--white); }
@@ -178,8 +194,6 @@ section[id]{ scroll-margin-top:112px; }
 .policy .key b{ font-family:var(--display); font-weight:400; font-size:2.1rem; line-height:1; color:var(--cocoa); font-variant-numeric:lining-nums; }
 .policy .key span{ color:var(--soft); font-size:.92rem; }
 .room h3{ font-weight:600; font-size:1.12rem; }
-.room ul{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
-.room li{ padding:.4em 1em; border:1px solid var(--line); border-radius:var(--r); background:var(--white); font-size:.93rem; }
 .book .btns{ margin-top:22px; }
 
 /* 06 Visit */
@@ -226,6 +240,7 @@ section[id]{ scroll-margin-top:112px; }
   .snav{ display:none; }
   .about{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(40px,5vw,72px); align-items:start; }
   .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .gallery{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .book{ grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(32px,4vw,56px); align-items:start; }
   .visit{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
@@ -252,7 +267,7 @@ section[id]{ scroll-margin-top:112px; }
     </nav>
   </div>
   <nav class="snav" aria-label="섹션 바로가기">
-    <a href="#about">소개</a><a href="#program">프로그램</a><a href="#extraction">압출 관리</a><a href="#note">피부 노트</a><a href="#booking">예약 안내</a><a href="#visit">오시는 길</a>
+    <a href="#about">소개</a><a href="#beforeafter">전후 사진</a><a href="#program">프로그램</a><a href="#extraction">압출 관리</a><a href="#note">피부 노트</a><a href="#space">공간</a><a href="#booking">예약 안내</a><a href="#visit">오시는 길</a>
   </nav>
 </header>
 
@@ -264,6 +279,7 @@ section[id]{ scroll-margin-top:112px; }
       <h1 id="hero-h">Eveon Aesthetic</h1>
       <p class="kname">이브온에스테틱 청주본점</p>
       <p class="slogan">TIME TO LOVE <span class="nw">YOUR SKIN</span></p>
+      <p class="sub2">당신의 피부를 위한 <span class="nw">가장 특별한 시간</span></p>
       <p class="lead">청주 1:1 맞춤 프라이빗 에스테틱</p>
       <p class="sub">[여드름 · 흉터 · 색소 · 장벽케어 전문]</p>
       <div class="btns">
@@ -290,30 +306,64 @@ section[id]{ scroll-margin-top:112px; }
       <div class="about">
         <div class="tx reveal">
           <p class="say">고객님의 피부 고민을 이해하고 맞춤형 스킨케어로 <span class="nw">건강한 피부 변화를</span> 만들어갑니다.</p>
+          <p>이브온 에스테틱은 고객님의 피부 고민을 이해하고 맞춤형 스킨케어로 건강한 피부 변화를 만들어가는 공간입니다.</p>
           <p>편안한 프라이빗 케어와 전문적인 관리로 피부 본래의 아름다움을 깨워드립니다.</p>
+          <p>피부는 작은 변화에도 크게 달라질 수 있습니다.</p>
+          <p>이브온 에스테틱은 고객님의 피부 고민을 세심하게 이해하고 맞춤형 관리로 건강한 피부 변화를 만들어가겠습니다.</p>
           <p>여드름은 단순히 올라온 트러블만 진정시키는 것으로 끝나는 것이 아니라, 현재 피부 상태와 여드름이 발생하는 원인을 파악하고 그에 맞는 관리가 함께 이루어져야 합니다.</p>
           <p>대표원장님이 직접 상담 후 맞춤 피부관리를 진행하는 곳입니다.</p>
         </div>
         <div class="career reveal">
-          <h3>대표원장 주요 이력<small>대표 이현아</small></h3>
+          <figure class="dir"><img loading="lazy" src="ev-director.webp" alt="이브온 에스테틱 대표원장 이현아" width="800" height="953" /></figure>
+          <h3><span class="en">AESTHETIC DIRECTOR</span>이브온 에스테틱 대표원장<small>대표 이현아</small></h3>
           <ul>
             <li>의료미용 전문학사</li>
             <li>피부과 · 피부관리실 <span class="nw">실무 경력 보유</span></li>
             <li>문제성 피부 관리 전문</li>
-            <li>여드름 압출 전문 관리</li>
-            <li>피부 맞춤 스킨케어 컨설팅</li>
+            <li>여드름 저통증 압출 전문 관리</li>
+            <li>피부 맞춤형 스킨케어 컨설팅</li>
             <li>안티에이징 · 리프팅 관리 전문</li>
-            <li>웨딩 피부관리 전문</li>
+            <li>웨딩 피부 관리 전문</li>
+            <li>맞춤형 화장품 상담 전문가 <span class="nw">2급 자격증</span></li>
+            <li>병원코디네이터 1급 자격증</li>
+            <li>림프메뉴얼테크닉 동상</li>
+            <li>뷰티방과후지도전문가</li>
+            <li>뷰티이어테라피상담사 자격증</li>
+            <li>맞춤형 화장품 상담사 동상</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec tint" id="program" aria-labelledby="prog-h">
+  <section class="sec tint" id="beforeafter" aria-labelledby="ba-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">02 · Program</p>
+        <p class="no">02 · Before &amp; After</p>
+        <h2 id="ba-h">BEFORE &amp; AFTER</h2>
+        <p class="say2">피부는 숨길 수 없습니다.</p>
+        <p>한 분 한 분의 피부 상태를 정확하게 분석하고 개인별 맞춤 관리를 통해 건강한 피부 변화를 만들어갑니다.</p>
+      </div>
+    </div>
+    <div class="strip reveal" tabindex="0" role="region" aria-label="관리 전후 사진 · 옆으로 넘겨 보기">
+      <ul>
+        <li><img loading="lazy" src="ev-ba01.webp" alt="여드름 관리 전후 · 입과 턱 주변" width="570" height="760" /></li>
+        <li><img loading="lazy" src="ev-ba02.webp" alt="여드름 관리 전후 · 이마" width="570" height="760" /></li>
+        <li><img loading="lazy" src="ev-ba03.webp" alt="관리 전후 · 얼굴 피부결" width="1013" height="760" /></li>
+        <li><img loading="lazy" src="ev-ba04.webp" alt="관리 전후 · 얼굴 붉은기" width="760" height="760" /></li>
+        <li><img loading="lazy" src="ev-ba05.webp" alt="관리 전후 · 얼굴 피부톤" width="760" height="760" /></li>
+        <li><img loading="lazy" src="ev-ba06.webp" alt="관리 전후 · 볼 트러블" width="570" height="760" /></li>
+        <li><img loading="lazy" src="ev-ba07.webp" alt="관리 전후 · 이마와 볼 트러블" width="570" height="760" /></li>
+        <li><img loading="lazy" src="ev-ba08.webp" alt="등 필링 1회 전후" width="1140" height="760" /></li>
+      </ul>
+    </div>
+    <p class="wrap hint reveal">옆으로 넘겨 보세요 →</p>
+  </section>
+
+  <section class="sec" id="program" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="no">03 · Program</p>
         <h2 id="prog-h">Skin concerns</h2>
         <p>맞춤 고민 프로그램</p>
       </div>
@@ -356,7 +406,7 @@ section[id]{ scroll-margin-top:112px; }
   <section class="sec dark" id="extraction" aria-labelledby="ext-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">03 · Extraction</p>
+        <p class="no">04 · Extraction</p>
         <h2 id="ext-h">Low-pain care</h2>
         <p>이브온 에스테틱은 고객님의 피부 상태를 먼저 확인하고 불필요한 자극을 줄이는 방향으로 압출 관리를 진행하고 있습니다.</p>
       </div>
@@ -376,7 +426,7 @@ section[id]{ scroll-margin-top:112px; }
   <section class="sec" id="note" aria-labelledby="note-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">04 · Skin note</p>
+        <p class="no">05 · Skin note</p>
         <h2 id="note-h">Student &amp; <span class="nw">adult acne</span></h2>
         <p>성인 여드름과 학생 여드름은 어떻게 다를까요?</p>
       </div>
@@ -397,11 +447,30 @@ section[id]{ scroll-margin-top:112px; }
     </div>
   </section>
 
-  <section class="sec tint" id="booking" aria-labelledby="book-h">
+  <section class="sec tint" id="space" aria-labelledby="space-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">05 · Booking</p>
+        <p class="no">06 · Space</p>
+        <h2 id="space-h">Private room</h2>
+        <p>편의시설 : 1:1 개인룸 , 상담실, 파우더룸 , 샤워실 및 탈의실 , 실내 화장실 완비</p>
+      </div>
+      <ul class="gallery reveal">
+        <li><img loading="lazy" src="ev-desk.webp" alt="화장품 선반이 있는 안내 데스크" width="900" height="1200" /></li>
+        <li><img loading="lazy" src="ev-room.webp" alt="관리 침대가 놓인 1:1 개인룸" width="900" height="1200" /></li>
+        <li><img loading="lazy" src="ev-consult.webp" alt="창가 테이블과 제품 선반이 있는 상담 공간" width="900" height="1200" /></li>
+        <li><img loading="lazy" src="ev-powder.webp" alt="세면대와 거울이 있는 파우더룸" width="900" height="1200" /></li>
+        <li><img loading="lazy" src="ev-lounge.webp" alt="정수기와 음료 냉장고가 있는 공간" width="900" height="1200" /></li>
+        <li><img loading="lazy" src="ev-hall.webp" alt="룸으로 이어지는 복도" width="900" height="1200" /></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="booking" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="no">07 · Booking</p>
         <h2 id="book-h">Reservation</h2>
+        <p>프리미엄 피부관리 <span class="nw">이브온 에스테틱에서 경험해보세요</span></p>
       </div>
       <div class="book">
         <div class="policy reveal">
@@ -412,12 +481,11 @@ section[id]{ scroll-margin-top:112px; }
           <p>예약금은 관리금액에서 차감됩니다.</p>
         </div>
         <div class="room reveal">
-          <h3>편의시설</h3>
-          <ul>
-            <li>1:1 개인룸</li><li>상담실</li><li>파우더룸</li><li>샤워실 및 탈의실</li><li>실내 화장실</li>
-          </ul>
+          <h3>예약 · 상담</h3>
+          <p class="dm">인스타그램 상담 DM으로 편하게 문의주세요!</p>
           <div class="btns">
             <a class="btn main" href="https://pf.kakao.com/_KcKzX" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 예약</a>
+            <a class="btn" href="https://www.instagram.com/eveon_aesthetic/" target="_blank" rel="noopener">인스타그램 DM</a>
             <a class="btn" href="tel:01064668752"><svg aria-hidden="true"><use href="#i-call"/></svg>전화 상담</a>
           </div>
         </div>
@@ -425,15 +493,16 @@ section[id]{ scroll-margin-top:112px; }
     </div>
   </section>
 
-  <section class="sec" id="visit" aria-labelledby="visit-h">
+  <section class="sec tint" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">06 · Visit</p>
+        <p class="no">08 · Visit</p>
         <h2 id="visit-h">Find us</h2>
         <p>청주 흥덕구 가경동 · <span class="nw">서현초등학교 · 서현중학교 앞</span></p>
       </div>
       <div class="visit">
         <div class="reveal">
+          <figure class="front"><img loading="lazy" src="ev-front.webp" alt="「EVEON AESTHETIC」 간판이 걸린 1층 매장 입구" width="900" height="1200" /></figure>
           <dl class="info">
             <div class="row"><dt>Address</dt><dd>충북 청주시 흥덕구 서현중로 16 <span class="nw">1층 101호</span></dd></div>
             <div class="row"><dt>Walk</dt><dd>아이파크1단지 앞 서현초등학교 정문과 서현중학교 정문에서 마주보고 있는 길가쪽에서 서현중학교 방면으로 50m 내려오시면 이브온 에스테틱 간판이 <span class="nw">바로 보입니다</span></dd></div>
@@ -452,7 +521,7 @@ section[id]{ scroll-margin-top:112px; }
     </div>
   </section>
 
-  <section class="sec tint" aria-label="마무리">
+  <section class="sec" aria-label="마무리">
     <div class="wrap close reveal">
       <p class="mark" aria-hidden="true">EVEON</p>
       <p class="say">피부 본래의 건강한 컨디션을 되찾을 수 있도록, <span class="nw">이브온이 함께하겠습니다.</span></p>
@@ -469,7 +538,7 @@ section[id]{ scroll-margin-top:112px; }
     <p class="logo">EVEON</p>
     <p><span class="nw">이브온에스테틱 청주본점</span>&nbsp;· 충북 청주시 흥덕구 서현중로 16 <span class="nw">1층 101호</span></p>
     <p><span class="nw">상담문의 <a href="tel:01064668752">010-6466-8752</a></span>&nbsp;· <span class="nw">대표 이현아</span>&nbsp;· <span class="nw">사업자등록번호 777-25-02299</span></p>
-    <p><span class="nw"><a href="https://pf.kakao.com/_KcKzX" target="_blank" rel="noopener">카카오톡 채널</a></span>&nbsp;· <span class="nw"><a href="https://blog.naver.com/eveon_aesthetic" target="_blank" rel="noopener">블로그</a></span>&nbsp;· <span class="nw"><a href="https://www.instagram.com/eveon_aesthetic" target="_blank" rel="noopener">@eveon_aesthetic</a></span></p>
+    <p><span class="nw"><a href="https://pf.kakao.com/_KcKzX" target="_blank" rel="noopener">카카오톡 채널</a></span>&nbsp;· <span class="nw"><a href="https://map.naver.com/p/entry/place/2058966692" target="_blank" rel="noopener">네이버 플레이스</a></span>&nbsp;· <span class="nw"><a href="https://blog.naver.com/eveon_aesthetic" target="_blank" rel="noopener">블로그</a></span>&nbsp;· <span class="nw"><a href="https://www.instagram.com/eveon_aesthetic" target="_blank" rel="noopener">@eveon_aesthetic</a></span></p>
     <p>© EVEON</p>
   </div>
 </footer>
